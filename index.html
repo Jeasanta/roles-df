@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rolês gastronômicos no DF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@500;700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: leve, bem-humorado, de amigos planejando rolê
+   IDEA: um guia de bolso de Brasília com caderninho de votação a dois
+   PICTURE: céu de Brasília no fim de tarde, lago e os arcos de uma ponte
+   COLOUR and TYPE: azul-céu forte, rosa-ipê de destaque, amarelo-ipê de apoio; Josefin Sans + Nunito Sans
+   LAYOUT: faixa do céu no topo, abas, filtros e cartões em grade fluida */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7fd,#0c1730);--card:light-dark(#fff,#15244a);--ink:light-dark(#0f1d3a,#eef2fb);--mut:light-dark(#53627f,#a9b6d3);
+--sky:light-dark(#1d66d6,#173f8f);--ipe:light-dark(#d6336c,#ff6b9d);--ipy:#f2b705;--line:light-dark(#dbe3f2,#26386a);--ok:light-dark(#127a4a,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Josefin Sans",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.hero{position:relative;background:var(--sky);color:#fff;overflow:hidden}
+.hero svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(90px,22vw,180px)}
+.hero .in{position:relative;padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(100px,20vw,190px);max-width:1240px;margin:auto}
+.hero h1{font-size:clamp(32px,5vw,50px)}
+.hero p{margin:.5em 0 0;max-width:56ch;font-size:17px;opacity:.95}
+.names{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-weight:600}
+.names input{font:inherit;font-size:16px;width:9.5em;padding:8px 12px;border-radius:999px;border:2px solid #ffffff88;background:#ffffff22;color:#fff}
+.names input::placeholder{color:#ffffffbb}
+.duo{display:flex;gap:12px;align-items:flex-end;margin-top:18px;padding-bottom:4px;border-bottom:3px solid #ffffff55;width:max-content;flex-direction:row-reverse}
+.duo .cap{font-weight:800;font-size:15px;padding-bottom:6px}
+.av:not(.on){display:none}
+.chip .mini{height:26px;width:auto;image-rendering:pixelated;vertical-align:middle;margin-right:6px}
+.chip[data-who]{display:inline-flex;align-items:center}
+.av{height:72px;flex:none;filter:drop-shadow(0 3px 0 #0003)}
+.av.on{animation:bob 1.2s steps(2) infinite}
+.av img{height:100%;width:auto;image-rendering:pixelated;display:block}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.av{animation:none}}
+.sync{margin-top:10px;font-size:14px;font-weight:700;opacity:.92}
+.wrap{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 64px}
+.tabs{display:flex;gap:6px;margin:-26px 0 20px;position:relative;flex-wrap:wrap}
+.tabs button{font:700 16px "Nunito Sans",sans-serif;min-height:48px;padding:0 20px;border-radius:14px 14px 0 0;border:0;background:var(--card);color:var(--mut);cursor:pointer;box-shadow:0 -2px 10px #0002}
+.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -4px var(--ipe),0 -2px 10px #0002}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip,.btn{font:600 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.main{background:var(--ipe);border-color:var(--ipe);color:#fff}
+.btn.alt{background:var(--ipy);border-color:var(--ipy);color:#1b1400}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ipy);outline-offset:2px}
+.search{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 200px}
+.who{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:14px;color:var(--mut);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:22px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:light-dark(#e8f0fd,#1d3368);color:light-dark(#1d4fa3,#bcd2ff)}
+.tag.lago{background:light-dark(#dff4ff,#103e5c);color:light-dark(#075985,#9fdcff)}
+.tag.st{background:light-dark(#fff1c7,#4a3a05);color:light-dark(#7a5300,#ffd86b)}
+.tag.int{background:light-dark(#fde7ef,#4a1830);color:light-dark(#a3154a,#ffb3cd)}
+.award{font-size:14px;color:var(--mut)}
+.award b{color:var(--ink)}
+.votes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto}
+.votes button{font:700 14px "Nunito Sans",sans-serif;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.votes button[aria-pressed=true][data-v=sim]{background:var(--ok);border-color:var(--ok);color:#fff}
+.votes button[aria-pressed=true][data-v=talvez]{background:var(--ipy);border-color:var(--ipy);color:#1b1400}
+.votes button[aria-pressed=true][data-v=nao]{background:var(--mut);border-color:var(--mut);color:var(--bg)}
+.art{display:block;width:calc(100% + 36px);margin:-18px -18px 4px;height:auto;aspect-ratio:160/80;max-height:150px;object-fit:cover;border-radius:18px 18px 0 0}
+.loc{font-size:14px;color:var(--mut)}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;min-height:40px}
+.links a:hover{border-color:var(--ipe);color:var(--ipe)}
+.card{overflow:hidden}
+.both{font-size:13px;color:var(--mut);min-height:1.4em}
+.both b{color:var(--ok)}
+.done{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);cursor:pointer}
+.done input{width:20px;height:20px;accent-color:var(--ipe)}
+.pick{display:none;margin:0 0 18px;padding:20px;border-radius:18px;background:var(--ipe);color:#fff}
+.pick.on{display:block;animation:pop .35s ease}
+.pick h3{font-size:clamp(26px,4vw,38px)}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pick.on{animation:none}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.plan h3{font-size:24px}
+.plan ol{margin:0;padding-left:1.2em}
+.sec{margin:26px 0 10px;font-size:26px}
+.empty{color:var(--mut);padding:18px;border:1.5px dashed var(--line);border-radius:16px}
+.add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:10px}
+.note{font-size:13px;color:var(--mut);margin-top:22px}
+textarea{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:600px){.add{grid-template-columns:1fr}.tabs button{flex:1;padding:0 10px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg viewBox="0 120 1200 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d66d6" stop-opacity="0"/><stop offset=".75" stop-color="#ff9a6b" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf5a" stop-opacity=".8"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3f8f"/><stop offset="1" stop-color="#082a63"/></linearGradient></defs>
+<rect width="1200" height="300" fill="url(#s)"/>
+<circle cx="930" cy="248" r="46" fill="#ffd86b"/>
+<rect y="250" width="1200" height="50" fill="url(#w)"/>
+<g fill="none" stroke="#fff" stroke-width="6" opacity=".9" stroke-linecap="round">
+<path d="M560 252 Q620 170 680 252 M650 252 Q710 170 770 252 M740 252 Q800 170 860 252" transform="translate(-120 0)"/>
+<path d="M300 236 H900"/></g>
+<g fill="#fff" opacity=".35"><rect x="980" y="225" width="70" height="4" rx="2"/><rect x="1020" y="236" width="110" height="4" rx="2"/><rect x="420" y="266" width="160" height="3" rx="2"/><rect x="760" y="280" width="120" height="3" rx="2"/></g>
+</svg>
+<div class="in">
+<h1>Nossos rolês pelo DF</h1>
+<p>Os melhores restaurantes do DF, no estilo de vocês, e atividades pra combinar: tiro, boliche, stand-up, corrida e mais. Cada um vota, a página mostra onde os dois toparam, e ainda tem ideia de rolê pronta.</p>
+<div class="names"><span>Quem tá escolhendo:</span><input id="n1" placeholder="Seu nome" aria-label="Nome 1"><span>&amp;</span><input id="n2" placeholder="Bianca" aria-label="Nome 2"></div>
+<div id="sync" class="sync" aria-live="polite" hidden></div>
+</div>
+</header>
+
+<main class="wrap">
+<nav class="tabs" role="tablist">
+<button role="tab" id="t-lugares" aria-selected="true">Lugares</button>
+<button role="tab" id="t-atv" aria-selected="false">Atividades</button>
+<button role="tab" id="t-roles" aria-selected="false">Ideias de rolê</button>
+<button role="tab" id="t-lista" aria-selected="false">Nossa lista</button>
+</nav>
+
+<section id="p-lugares">
+<div class="who" id="who"></div>
+<div class="bar" id="chips"></div>
+<div class="bar"><input class="search" id="q" type="search" placeholder="Buscar por nome ou cozinha…" aria-label="Buscar"><button class="btn alt" id="sortear">Sortear um lugar</button></div>
+<div class="pick" id="pick" aria-live="polite"></div>
+<div class="grid" id="grid"></div>
+<p class="note">Prêmios conforme o Prêmio BRB Card de Gastronomia Encontro Gastrô 2026 (Correio Braziliense, agosto de 2026), salvo indicação. Os desenhos são ilustrações por tipo de cozinha. Fotos reais do lugar estão em "Mapa e fotos". Confiram horário e reserva antes de ir.</p>
+</section>
+
+<section id="p-atv" hidden>
+<div class="who" id="who2"></div>
+<div class="bar"><button class="btn alt" id="combo">Sortear atividade + restaurante</button></div>
+<div class="pick" id="pick2" aria-live="polite"></div>
+<div class="grid" id="agrid"></div>
+<p class="note">Lago: usem colete e evitem remar com vento forte.</p>
+</section>
+<section id="p-roles" hidden>
+<div class="grid" id="plans"></div>
+</section>
+
+<section id="p-lista" hidden>
+<h2 class="sec">Os dois toparam</h2>
+<div id="match"></div>
+<h2 class="sec">Talvez (alguém ficou na dúvida)</h2>
+<div id="maybe"></div>
+<h2 class="sec">Rolês escolhidos</h2>
+<div id="chosen"></div>
+<h2 class="sec">Já fomos</h2>
+<div id="been"></div>
+<h2 class="sec">Adicionar um lugar</h2>
+<p class="award" style="margin:0">Lembrou o nome daquele restaurante? Coloca aqui que ele entra na votação.</p>
+<form class="add" id="addf"><input class="search" id="an" placeholder="Nome do lugar" required aria-label="Nome do lugar"><input class="search" id="ac" placeholder="Cozinha (ex.: italiana)" aria-label="Cozinha"><button class="btn main">Adicionar</button></form>
+<h2 class="sec">Mandar no WhatsApp</h2>
+<textarea id="sum" rows="7" readonly aria-label="Resumo"></textarea>
+<div class="bar" style="margin-top:8px"><button class="btn main" id="copy">Copiar resumo</button><a class="btn alt" id="wa" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Abrir no WhatsApp</a><span id="copied" class="award" aria-live="polite"></span></div>
+<p class="note">Os votos ficam salvos no aparelho de quem votou. Pra juntar os dois: usem "Abrir no WhatsApp" e mandem a lista um pro outro, ou votem juntos no mesmo celular, trocando quem está votando.</p>
+</section>
+</main>
+
+<script>
+{
+const P=[
+{id:'a-tiro',k:'atv',nl:1,n:'Estande de tiro',c:'Tiro',g:'Tiro',a:'Vocês escolhem o estande',d:'Treino de precisão a dois.'},
+{id:'a-boliche',k:'atv',n:'Boliche do JK Shopping',c:'Boliche',g:'Boliche',e:'Av. Hélio Prates, QNM 34, Taguatinga Norte',a:'No JK Shopping',d:'Disputa valendo a sobremesa. Confirmem horário antes.'},
+{id:'a-sup',k:'atv',n:'Stand-up paddle no Pontão',c:'Stand-up paddle',g:'Água',t:['lago'],e:'Pontão do Lago Sul, SHIS QI 10',a:'Aluguel de prancha e caiaque na orla',d:'Remada no fim da tarde e pôr do sol atrás da Ponte JK.'},
+{id:'a-caiaque',k:'atv',n:'Caiaque no Calçadão da Asa Norte',c:'Caiaque',g:'Água',t:['lago'],e:'Calçadão da Asa Norte, orla do Lago Paranoá',a:'Tendas de aluguel no deck',d:'Opção mais tranquila e geralmente mais barata.'},
+{id:'a-parque',k:'atv',n:'Corrida no Parque da Cidade',c:'Corrida',g:'Corrida',e:'Parque da Cidade Sarah Kubitschek',a:'Pista de velocidade com radar no estacionamento 10, grátis',d:'Treino juntos e depois cada um testa o sprint de 30 m no radar.'},
+{id:'a-kart',k:'atv',n:'Kart no Kartódromo de Brasília',c:'Kart',g:'Kart',e:'Autódromo Internacional de Brasília',a:'Reaberto em 2026, pista de 1.100 m',d:'Bateria de kart de aluguel: quem perde paga o almoço.'},
+{id:'a-aguamineral',k:'atv',n:'Parque Nacional (Água Mineral)',c:'Trilha e piscinas',g:'Trilha',e:'EPIA Norte, Parque Nacional de Brasília',a:'Trilhas no cerrado e piscinas de água corrente',d:'Abre cedo e fecha no fim da tarde: vão de manhã.'},
+{id:'a-pocoazul',k:'atv',n:'Cachoeira do Poço Azul',c:'Trilha e cachoeira',g:'Trilha',e:'DF-001, Brazlândia',a:'Cerca de 50 km do centro, trilha curta',d:'Dia inteiro de natureza; tem várias quedas no complexo.'},
+{id:'rosario',ct:1,e:'SHIS QI 17, loja 215 (Fashion Park), Lago Sul',st:1,n:'Trattoria da Rosario',c:'Italiano',g:'Italiano',a:'<b>Melhor Restaurante de Brasília 2026</b>',d:'O grande campeão do ano. Massas, peixes e carnes caprichados no Lago Sul.'},
+{id:'marie',e:'CLS 103, Bloco A, Asa Sul',w:'https://www.instagram.com/mariecuisinebrasilia/',st:1,n:'Marie Cuisine',c:'Francês · bistrô',g:'Bistrô',a:'<b>Melhor bistrô 2026</b>; Melhor Restaurante de Brasília em 2024 e 2025; maître do ano 2026',d:'Bistrô premiadíssimo, serviço de salão elogiado.'},
+{id:'almeria',e:'Complexo Beira Lago, Setor de Clubes Sul',n:'Almeria (Beira Lago)',c:'Variada',g:'Variada',t:['lago'],a:'<b>Restaurante Revelação 2026</b>',d:'A novidade mais falada do ano, na beira do lago.'},
+{id:'blococ',e:'211 Sul, Asa Sul',st:1,n:'Bloco C',c:'Contemporânea',g:'Contemporânea',a:'Chef Marcelo Petrarca: <b>Chef do Ano 2026</b>; cozinha contemporânea em 2025',d:'Cozinha autoral do chef mais premiado da cidade este ano.'},
+{id:'aroma',e:'407 Sul, Asa Sul',st:1,n:'Aroma',c:'Contemporânea',g:'Contemporânea',a:'<b>Melhor cozinha contemporânea 2026</b>',d:'Pra quem gosta de provar coisa nova no prato.'},
+{id:'vasto',n:'Vasto',c:'Variada',g:'Variada',a:'<b>Melhor cozinha variada 2026</b>',d:'Cardápio amplo: bom quando cada um tá com vontade de uma coisa.'},
+{id:'piselli',e:'Shopping Iguatemi Brasília',st:1,n:'Piselli',c:'Italiano',g:'Italiano',a:'<b>Melhor italiano 2026</b> (alta gastronomia)',d:'Italiano mais refinado, pra ocasião especial.'},
+{id:'nonno',ct:1,n:'Nonno Cantinetta',c:'Cantina italiana',g:'Italiano',a:'<b>Melhor cantina/trattoria 2026</b>',d:'Clima de cantina, mais descontraído.'},
+{id:'pobre',n:'Pobre Juan',c:'Carnes · parrilla',g:'Carnes',a:'<b>Melhor carne/parrilla 2026</b>',d:'Parrilla premiada pra quem é time carne.'},
+{id:'rubaiyat',e:'Setor de Clubes Esportivos Sul',n:'Rubaiyat',c:'Carnes',g:'Carnes',t:['lago'],a:'Clássico de carnes com vista pro Lago Paranoá',d:'Cortes nobres e um visual bonito do lago.'},
+{id:'taypa',e:'SHIS QI 17, Bloco G, loja 208, Lago Sul',n:'Taypá',c:'Peruano',g:'Mundo',a:'<b>Melhor cozinha do mundo 2026</b>',d:'Peruano contemporâneo no Lago Sul. Ceviche é a pedida.'},
+{id:'koto',e:'CLS 212, Bloco C, loja 20, Asa Sul',n:'New Koto',c:'Japonês',g:'Japonês',a:'<b>Melhor japonês 2026</b>',d:'Pra noite de sushi sem erro.'},
+{id:'marzuk',n:'Marzuk',c:'Árabe',g:'Mundo',a:'<b>Melhor árabe 2026</b>',d:'Mesa pra dividir e beliscar de tudo.'},
+{id:'xique',w:'https://www.instagram.com/xiquexiquerestaurante/',n:'Xique Xique',c:'Brasileira',g:'Brasileiro',a:'<b>Melhor cozinha brasileira 2026</b>',d:'Comida brasileira com sabor de casa.'},
+{id:'manzua',n:'Manzuá',c:'Peixes e frutos do mar',g:'Frutos do mar',a:'<b>Melhor peixes e frutos do mar 2026</b>',d:'Um pedacinho de praia no cerrado.'},
+{id:'oscar',e:'Brasília Palace Hotel, beira do Lago Paranoá',n:'Oscar (Brasília Palace)',c:'Restaurante de hotel',g:'Variada',t:['lago'],a:'<b>Melhor restaurante de hotel 2026</b>',d:'No Brasília Palace, à beira do Lago Paranoá. Chegar cedo pro pôr do sol.'},
+{id:'cheminee',st:1,n:'La Cheminée',c:'Francês',g:'Bistrô',a:'Chef Alex Gomide Xavier: <b>Chef Revelação 2026</b>',d:'Nova geração na cozinha de uma casa tradicional.'},
+{id:'domfran',e:'402 Sul e clube Asbac (beira do lago)',st:1,n:'Dom Francisco (Asbac)',c:'Variada',g:'Variada',a:'Clássico de Brasília desde 1988',d:'Casa tradicional, na 402 Sul e à beira do lago na Asbac.'},
+{id:'lafleur',st:1,n:'La Fleur Bistrô',c:'Francês · bistrô',g:'Bistrô',t:['int'],a:'Bistrô pequeno, luz baixa e poucas mesas (Correio, jan/2026)',d:'Intimista: bom pra conversar sem gritar.'},
+{id:'ticiana',e:'CLS 201, Bloco C, loja 11, Asa Sul',w:'https://www.ticianawerner.com.br/',st:1,n:'Ticiana Werner Restaurante & Wine Bar',c:'Autoral',g:'Variada',a:'<b>Prêmio Especial Sebrae</b> (micro e pequenas empresas) em 2025 e 2026',d:'Onde vocês já foram. Vale repetir?'},
+{id:'villa',ct:1,e:'CLS 115, Bloco A, loja 2, Asa Sul',w:'https://www.villatevere.com.br/',st:1,n:'Villa Tevere',c:'Italiano',g:'Italiano',a:'Italiano',d:'Onde vocês já foram. Vale repetir?'},
+{id:'unv',e:'CLS 210, Bloco B, loja 30, Asa Sul',st:1,n:'UNV (antigo Universal)',c:'Autoral',g:'Contemporânea',a:'Ícone da 210 Sul há 30 anos, hoje comandado por Estefanía Morey',d:'Cozinha autoral generosa, ambiente cheio de personalidade.'},
+{id:'pecorino',ct:1,e:'CLS 210, Bloco C, loja 38, Asa Sul',st:1,n:'Pecorino Bar & Trattoria',c:'Italiano',g:'Italiano',a:'Trattoria na 210 Sul',d:'Massas e risotos; o ravióli de queijo de cabra é o campeão da casa.'},
+{id:'nino',e:'403 Sul, Asa Sul',st:1,n:'Nino',c:'Italiano',g:'Italiano',a:'Casa italiana de São Paulo e Rio, na 403 Sul',d:'Italiano refinado, do chef Rodolfo De Santis.'},
+{id:'levin',e:'402 Sul, Asa Sul',st:1,n:'Le Vin Bistrô',c:'Francês',g:'Bistrô',a:'Bistrô na 402 Sul',d:'Clássicos franceses num bistrô de bairro.'},
+{id:'gratinata',ct:1,e:'409 Sul, Asa Sul',st:1,n:'Cantina Gratinata',c:'Cantina italiana',g:'Italiano',a:'<b>Restaurante Revelação 2025</b> (Encontro Gastrô)',d:'Cantina chique na 409 Sul, com pratos gratinados pra dividir.'},
+{id:'donromano',st:1,ct:1,n:'Don Romano Cantina & Pizzaria',c:'Cantina italiana',g:'Italiano',e:'QI 11, Lago Sul (também na Asa Norte)',a:'Cantina tradicional, com massas e molhos feitos na casa',d:'Clássico de cantina, desses de comer bem e sair feliz.'},
+{id:'vittoria',st:1,ct:1,n:'Vittoria D’Italia',c:'Italiano do Vêneto',g:'Italiano',e:'214 Norte, Asa Norte',a:'Selo Ospitalità Italiana, como a Trattoria da Rosario',d:'Receitas típicas do Vêneto, com vista pro Parque Olhos D’Água.'},
+{id:'cantucci',st:1,ct:1,n:'Cantucci Osteria',c:'Osteria italiana',g:'Italiano',e:'403 Norte, Asa Norte',a:'Osteria querida na Asa Norte há mais de uma década',d:'Clima de osteria; o rigatoni amatriciana é destaque.'},
+{id:'ciotto',st:1,ct:1,n:'Ciotto',c:'Italiano',g:'Italiano',e:'Final da Asa Sul',a:'Chef Leandro Garden, que trabalhou no Gero Brasília',d:'Cozinha italiana com mão de quem veio do Fasano.'},
+{id:'amano',st:1,ct:1,n:'A’Mano',c:'Italiano',g:'Italiano',e:'Asa Sul',a:'Sócios prometem o padrão Gero de atendimento',d:'Massas frescas e ambiente moderno.'},
+{id:'quepasta',st:1,ct:1,n:'Que Pasta?!',c:'Massas artesanais',g:'Italiano',e:'Asa Sul',a:'Criado por uma dupla que trabalhou no Fasano e no Gero',d:'Começou no delivery e virou restaurante: foco total em massa.'},
+{id:'borghese',st:1,ct:1,n:'Villa Borghese',c:'Cantina italiana',g:'Italiano',e:'CLS 201, Bloco A, loja 33, Asa Sul',a:'Conhecido pelas massas',d:'Vizinho do Ticiana Werner, na mesma quadra.'},
+{id:'cantinadamassa',ct:1,n:'Cantina da Massa',c:'Cantina italiana',g:'Italiano',a:'Cantina de massas e parmegianas',d:'Pra quando a fome é de parmegiana com fettuccine.'},
+{id:'sante',e:'Asa Norte',st:1,n:'Santé 13',c:'Variada',g:'Variada',t:['int'],a:'Asa Norte; luz suave e pratos com personalidade',d:'Charmoso e aconchegante.'}
+];
+const PL=[
+{id:'acao',h:'Dia de treino no estande',s:['Sessão no estande de tiro.','Almoço caprichado depois: Bloco C ou UNV, na Asa Sul.'],x:'Bom pra: juntar o trabalho com o lazer.'},
+{id:'lago',h:'Manhã no lago',s:['Stand-up paddle ou caiaque no Pontão do Lago Sul.','Almoço com vista no Almeria ou no Oscar.'],x:'Bom pra: sábado de sol.'},
+{id:'treino',h:'Treino e recompensa',s:['Corrida no Parque da Cidade, com desafio no radar de 30 m.','Brunch no MommaBrunch ou massa na Trattoria da Rosario.'],x:'Bom pra: manter a disciplina.'},
+{id:'strike',h:'Strike e jantar',s:['Boliche no JK Shopping: quem perder escolhe o restaurante e paga.','Jantar em um dos premiados do estilo de vocês.'],x:'Bom pra: competição saudável.'},
+{id:'velocidade',h:'Pista e prato',s:['Bateria de kart no Kartódromo de Brasília.','Parrilla no Pobre Juan pra repor a energia.'],x:'Bom pra: adrenalina.'},
+{id:'cerrado',h:'Dia no cerrado',s:['Trilha e piscinas na Água Mineral, ou cachoeira do Poço Azul.','Na volta, comida brasileira no Xique Xique.'],x:'Bom pra: domingo inteiro.'},
+{id:'sunset',h:'Pôr do sol + jantar beira-lago',s:['Fim de tarde no Pontão do Lago Sul: caminhada na orla e, se der, passeio de barco saindo do píer.','Jantar no Almeria (Beira Lago) ou no Oscar, no Brasília Palace.'],x:'Bom pra: primeira saída mais caprichada.'},
+{id:'asasul',h:'Noite na Asa Sul: jantar + sobremesa',s:['Jantar no UNV, no Pecorino ou no Nino, tudo pertinho.','Fechem a noite no Gelato Borelli, a melhor gelateria do Encontro Gastrô 2026.'],x:'Bom pra: o estilo Villa Tevere e Ticiana Werner.'},
+{id:'massa',h:'Noite de massa',s:['Escolham entre Trattoria da Rosario (o campeão do ano), Piselli ou Nonno Cantinetta.','Guardem espaço pra sobremesa.'],x:'Bom pra: conversa longa, sem pressa.'},
+{id:'mundo',h:'Volta ao mundo sem sair do DF',s:['Uma cozinha diferente a cada saída: Taypá (Peru), New Koto (Japão), Marzuk (mundo árabe).','Criem um "passaporte" na aba Nossa lista e marquem cada país em Já fomos.'],x:'Bom pra: virar tradição.'},
+{id:'brunch',h:'Domingo preguiçoso',s:['Brunch no MommaBrunch, a novidade do ano no Encontro Gastrô 2026.','Sobremesa no Gelato Borelli, a melhor gelateria do prêmio.'],x:'Bom pra: algo leve e de dia.'},
+{id:'bistro',h:'Bistrô à francesa',s:['La Fleur Bistrô se a ideia é um lugar pequeno e tranquilo.','Marie Cuisine se a ideia é o bistrô mais premiado da cidade.'],x:'Bom pra: noite mais calma.'},
+{id:'cego',h:'Escolha às cegas',s:['Uma pessoa escolhe o restaurante e não conta qual é até chegar.','A outra escolhe a sobremesa (ou o lugar pra esticar depois).','Na próxima, invertem.'],x:'Bom pra: dar uma graça no programa.'},
+{id:'carne',h:'Time carne',s:['Pobre Juan (melhor parrilla 2026) ou Rubaiyat, com vista pro lago.'],x:'Bom pra: fome de verdade.'},
+{id:'casa',h:'Sabor de casa',s:['Almoço no Xique Xique, melhor cozinha brasileira de 2026.','Passem na Casa de Biscoitos Mineiros pra levar alguma coisa pra casa.'],x:'Bom pra: um sábado sem cerimônia.'}
+];
+const F=['No estilo de vocês','Cantinas','Tudo','Italiano','Bistrô','Contemporânea','Variada','Mundo','Japonês','Brasileiro','Carnes','Frutos do mar','Vista pro lago','Intimista'];
+const K='rolesDF1';let S={n1:'',n2:'Bianca',v:{},done:{ticiana:true},plans:{},extra:[],ex:{},who:1};
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+['ticiana','villa'].forEach(id=>{if(S.done[id]===undefined)S.done[id]=true});
+(S.extra||[]).forEach(e=>{S.ex[e.id]={n:e.n,c:e.c}});S.extra=[];
+let ref=null,ro=false,q0=Promise.resolve(),live=false,tm=null;
+const st=t=>{$('sync').textContent=t};
+function push(patch){save();if(!ref||ro)return;
+ q0=q0.then(()=>ref.update(patch).catch(err=>{if(err&&err.code==='invalid_argument'){return ref.get().then(d=>d.exists?Promise.reject(err):ref.set(patch))}throw err}))
+ .then(()=>{if(live)st('Sincronizado ✓')})
+ .catch(err=>{if(err&&err.code==='invalid_argument'){ro=true;st('Só leitura: peça acesso de Contribuidor pra votar junto')}else st('Não consegui salvar agora; tentem de novo')})}
+function apply(d){if(!d)return;S.v=d.v||{};S.done=Object.assign({},d.done||{});S.plans=d.plans||{};S.ex=d.ex||{};
+ ['n1','n2'].forEach(k=>{if(typeof d[k]==='string'){S[k]=d[k];if(document.activeElement!==$(k))$(k).value=d[k]}});save();render()}
+function connect(){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const nm=i=>(i==1?S.n1:S.n2).trim()||(i==1?'Você':'Bianca');
+const all=()=>P.concat(Object.entries(S.ex||{}).filter(([k,e])=>e&&e.n).map(([k,e])=>({id:k,n:String(e.n),c:String(e.c||'A definir'),g:'',a:'Adicionado por vocês',d:'',x:1})));
+const vote=(id,i)=>(S.v[id]||{})[i];
+let filt='No estilo de vocês',q='';
+function who(){$('who').innerHTML=$('who2').innerHTML='Votando agora: '+[1,2].map(i=>`<button class="chip" data-who="${i}" aria-pressed="${S.who==i}">${esc(nm(i))}</button>`).join('')}
+function chips(){$('chips').innerHTML=F.map(f=>`<button class="chip" data-f="${esc(f)}" aria-pressed="${f==filt}">${esc(f)}</button>`).join('')}
+function lbl(v){return v=='sim'?'bora':v=='talvez'?'talvez':v=='nao'?'passo':'—'}
+const ART={
+Italiano:['#c8372d','<path d="M40 70h80a40 22 0 0 1-80 0z" fill="#fff"/><path d="M55 66c6-14 18-6 24-14s16-4 22 4 14 2 16 10" stroke="#f2c14e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M108 22v40M100 22v18m16-18v18M100 40h16" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'],
+'Bistrô':['#5b2a86','<ellipse cx="78" cy="78" rx="40" ry="8" fill="#fff" opacity=".9"/><path d="M54 38h48v18a24 22 0 0 1-48 0z" fill="#fff"/><path d="M102 44h6a8 8 0 0 1 0 16h-8" stroke="#fff" stroke-width="5" fill="none"/><path d="M68 30q4-8 0-14M84 30q4-8 0-14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>'],
+'Contemporânea':['#0f6b5c','<ellipse cx="80" cy="62" rx="52" ry="22" fill="#fff"/><ellipse cx="80" cy="60" rx="34" ry="13" fill="#e8efe9"/><circle cx="72" cy="56" r="8" fill="#e0457b"/><circle cx="88" cy="58" r="6" fill="#f2b705"/><path d="M78 46q6-10 14-8" stroke="#2f9e44" stroke-width="4" fill="none" stroke-linecap="round"/>'],
+Variada:['#1d66d6','<path d="M36 74h88M44 72a36 32 0 0 1 72 0z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="36" r="5" fill="#fff"/>'],
+Mundo:['#b45309','<circle cx="80" cy="54" r="30" fill="#fff"/><path d="M80 24c-14 16-14 44 0 60m0-60c14 16 14 44 0 60M52 46h56M52 62h56" stroke="#b45309" stroke-width="3" fill="none"/>'],
+'Japonês':['#1f2937','<rect x="44" y="44" width="30" height="26" rx="6" fill="#fff"/><rect x="44" y="52" width="30" height="8" fill="#ff7a59"/><rect x="86" y="44" width="30" height="26" rx="6" fill="#fff"/><rect x="86" y="52" width="30" height="8" fill="#ff7a59"/><path d="M40 30l84 10M40 36l84 6" stroke="#d4a373" stroke-width="3" stroke-linecap="round"/>'],
+Brasileiro:['#2f7d32','<ellipse cx="80" cy="66" rx="46" ry="16" fill="#fff"/><path d="M40 62a40 24 0 0 0 80 0" fill="#6b3f1d"/><path d="M118 58h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="68" cy="56" r="3" fill="#f2b705"/><circle cx="90" cy="58" r="3" fill="#f2b705"/>'],
+Carnes:['#7c2d12','<path d="M46 50c10-20 56-20 68 0s-4 30-34 30-44-10-34-30z" fill="#e8a39a"/><path d="M58 56c10-8 36-8 44 2" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="104" cy="48" r="6" fill="#fff"/>'],
+'Frutos do mar':['#0e7490','<path d="M44 56c18-22 50-22 66 0-16 22-48 22-66 0z" fill="#fff"/><path d="M110 56l18-14v28z" fill="#fff"/><circle cx="60" cy="52" r="4" fill="#0e7490"/><path d="M30 84q10-6 20 0t20 0 20 0 20 0 20 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>']};
+Object.assign(ART,{
+Tiro:['#1f3b2c','<circle cx="80" cy="50" r="34" fill="#fff"/><circle cx="80" cy="50" r="24" fill="#c8372d"/><circle cx="80" cy="50" r="14" fill="#fff"/><circle cx="80" cy="50" r="6" fill="#c8372d"/><path d="M80 10v14M80 76v14M40 50h14M106 50h14" stroke="#fff" stroke-width="3"/>'],
+Boliche:['#3b2a86','<circle cx="58" cy="60" r="22" fill="#111827"/><circle cx="52" cy="52" r="3" fill="#fff"/><circle cx="60" cy="50" r="3" fill="#fff"/><circle cx="56" cy="58" r="3" fill="#fff"/><path d="M106 20c-6 0-8 8-5 16-6 8-8 22-4 44h18c4-22 2-36-4-44 3-8 1-16-5-16z" fill="#fff"/><path d="M100 40h12" stroke="#c8372d" stroke-width="4"/>'],
+'Água':['#0369a1','<path d="M30 70q10-8 20 0t20 0 20 0 20 0 20 0 20 0" stroke="#fff" stroke-width="4" fill="none"/><rect x="44" y="56" width="72" height="8" rx="4" fill="#f2b705"/><path d="M96 18l-18 56" stroke="#fff" stroke-width="4" stroke-linecap="round"/><ellipse cx="76" cy="78" rx="5" ry="9" fill="#fff"/>'],
+Corrida:['#b91c1c','<path d="M20 78h120" stroke="#fff" stroke-width="3" stroke-dasharray="10 8"/><path d="M50 62h46l14 10H44z" fill="#fff"/><path d="M58 62l8-24h18l-6 24" fill="#fff"/><path d="M28 40h22M22 50h26" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>'],
+Kart:['#111827','<rect x="40" y="46" width="80" height="16" rx="8" fill="#e0457b"/><circle cx="54" cy="68" r="10" fill="#fff"/><circle cx="106" cy="68" r="10" fill="#fff"/><circle cx="80" cy="40" r="9" fill="#fff"/><path d="M112 20v26M112 20h18v10h-18" stroke="#fff" stroke-width="3" fill="#fff"/>'],
+Trilha:['#166534','<path d="M20 84l38-50 22 28 16-18 44 40z" fill="#fff"/><path d="M58 34l8 10-8-2-6 6z" fill="#dfe8df"/><circle cx="120" cy="24" r="10" fill="#f2b705"/>']});
+const art=g=>{const a=ART[g]||ART.Variada;return `<svg class="art" viewBox="0 0 160 96" preserveAspectRatio="xMidYMid slice" style="background:${a[0]}" aria-hidden="true"><circle cx="140" cy="12" r="30" fill="#fff" opacity=".08"/><circle cx="14" cy="92" r="26" fill="#fff" opacity=".08"/>${a[1]}</svg>`};
+const mapU=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.n+' '+(p.e||'')+' Brasília DF');
+const waU=p=>'https://wa.me/?text='+encodeURIComponent('Bora? '+p.n+(p.e?' · '+p.e:'')+(p.nl?'':'\n'+mapU(p)));
+const webU=p=>p.w||('https://www.google.com/search?q='+encodeURIComponent(p.n+' Brasília restaurante site'));
+function card(p){
+ const t=(p.st?'<span class="tag st">No estilo de vocês</span>':'')+(p.t||[]).map(x=>x=='lago'?'<span class="tag lago">Vista pro lago</span>':'<span class="tag int">Intimista</span>').join('');
+ const a=vote(p.id,1),b=vote(p.id,2);
+ const st=a=='sim'&&b=='sim'?'<b>Os dois toparam!</b>':`${esc(nm(1))}: ${lbl(a)} · ${esc(nm(2))}: ${lbl(b)}`;
+ const me=vote(p.id,S.who);
+ return `<article class="card">${art(p.g)}<div class="meta"><span class="tag">${esc(p.c)}</span>${t}</div><h3>${esc(p.n)}</h3>
+ <div class="award">${p.x?esc(p.a):p.a}</div>${p.d?`<div>${esc(p.d)}</div>`:''}
+ ${p.nl?'':`<div class="loc">📍 ${esc(p.e||'Brasília, DF')}</div>`}
+ <div class="links">${p.nl?'':`<a href="${esc(mapU(p))}" target="_blank" rel="noopener">Mapa e fotos</a><a href="${esc(webU(p))}" target="_blank" rel="noopener">${p.w?(p.w.includes('instagram')?'Instagram':'Site oficial'):'Buscar site'}</a>`}<a href="${esc(waU(p))}" target="_blank" rel="noopener">Mandar no WhatsApp</a></div>
+ <div class="votes">${[['sim','Bora'],['talvez','Talvez'],['nao','Passo']].map(([v,l])=>`<button data-vote="${v}" data-id="${esc(p.id)}" data-v="${v}" aria-pressed="${me==v}">${l}</button>`).join('')}</div>
+ <div class="both">${st}</div>
+ <label class="done"><input type="checkbox" data-done="${esc(p.id)}" ${S.done[p.id]?'checked':''}> ${p.k?'Já fizemos':'Já fomos'}</label></article>`}
+function list(){
+ return all().filter(p=>{
+  if(p.k)return false;
+  if(filt=='No estilo de vocês'&&!p.st)return false;
+  if(filt=='Cantinas'&&!p.ct)return false;
+  if(filt=='Vista pro lago'&&!(p.t||[]).includes('lago'))return false;
+  if(filt=='Intimista'&&!(p.t||[]).includes('int'))return false;
+  if(!['Tudo','No estilo de vocês','Cantinas','Vista pro lago','Intimista'].includes(filt)&&p.g!=filt)return false;
+  const s=q.toLowerCase();return !s||(p.n+' '+p.c).toLowerCase().includes(s)}).sort((a,b)=>(b.st||0)-(a.st||0))}
+function agrid(){$('agrid').innerHTML=all().filter(p=>p.k).sort((a,b)=>(S.done[a.id]?1:0)-(S.done[b.id]?1:0)).map(card).join('')}
+function grid(){agrid();const L=list();$('grid').innerHTML=L.length?L.map(card).join(''):'<div class="empty">Nada com esse filtro. Tenta outro.</div>'}
+function plans(){$('plans').innerHTML=PL.map(p=>`<article class="plan"><h3>${esc(p.h)}</h3><ol>${p.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="award">${esc(p.x)}</div><button class="btn ${S.plans[p.id]?'':'main'}" data-plan="${p.id}">${S.plans[p.id]?'Escolhido ✓ (tirar)':'Quero esse'}</button></article>`).join('')}
+function mini(arr,emp){return arr.length?'<div class="grid">'+arr.map(card).join('')+'</div>':`<div class="empty">${emp}</div>`}
+function lista(){
+ const A=all();
+ const m=A.filter(p=>vote(p.id,1)=='sim'&&vote(p.id,2)=='sim'&&!S.done[p.id]);
+ const mb=A.filter(p=>!m.includes(p)&&!S.done[p.id]&&[vote(p.id,1),vote(p.id,2)].some(v=>v=='sim'||v=='talvez')&&![vote(p.id,1),vote(p.id,2)].includes('nao'));
+ $('match').innerHTML=mini(m,'Ainda nenhum. Os dois precisam dar "Bora" no mesmo lugar.');
+ $('maybe').innerHTML=mini(mb,'Nada por aqui ainda.');
+ const ch=PL.filter(p=>S.plans[p.id]);
+ $('chosen').innerHTML=ch.length?'<div class="grid">'+ch.map(p=>`<article class="plan"><h3>${esc(p.h)}</h3><ol>${p.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></article>`).join('')+'</div>':'<div class="empty">Escolham ideias na aba Ideias de rolê.</div>';
+ const bn=A.filter(p=>S.done[p.id]);
+ $('been').innerHTML=mini(bn,'Marquem "Já fomos" depois de cada saída.');
+ const ln=[`🍽️ Nossa lista de rolês (${nm(1)} & ${nm(2)})`,'','Os dois toparam:',...(m.length?m.map(p=>'• '+p.n+(p.e?' ('+p.e+')':'')+(p.nl?'':'\n  '+mapU(p))):['• (ainda nada)']),'','Talvez:',...(mb.length?mb.map(p=>'• '+p.n+(p.nl?'':'\n  '+mapU(p))):['• —']),'','Ideias escolhidas:',...(ch.length?ch.map(p=>'• '+p.h):['• —']),'','Já fomos:',...(bn.length?bn.map(p=>'• '+p.n):['• —'])];
+ $('sum').value=ln.join('\n');$('wa').href='https://wa.me/?text='+encodeURIComponent($('sum').value);$('wa').textContent=S.who==2?'Mandar pro '+(S.n1.trim()||'WhatsApp dele'):'Abrir no WhatsApp'}
+function render(){who();chips();grid();plans();lista()}
+$('n1').value=S.n1;$('n2').value=S.n2;
+const nt={};
+['n1','n2'].forEach(k=>$(k).addEventListener('input',e=>{S[k]=e.target.value;save();who();grid();lista();clearTimeout(nt[k]);nt[k]=setTimeout(()=>push({[k]:S[k]}),700)}));
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.who){S.who=+b.dataset.who;save();render()}
+ else if(b.dataset.f){filt=b.dataset.f;chips();grid()}
+ else if(b.dataset.vote){const id=b.dataset.id,v=b.dataset.vote;S.v[id]=Object.assign({},S.v[id]);const nv=S.v[id][S.who]==v?null:v;S.v[id][S.who]=nv;grid();lista();push({v:{[id]:{[S.who]:nv}}})}
+ else if(b.dataset.plan){const id=b.dataset.plan;S.plans=Object.assign({},S.plans);S.plans[id]=!S.plans[id];plans();lista();push({plans:{[id]:S.plans[id]}})}});
+document.addEventListener('change',e=>{const d=e.target.dataset&&e.target.dataset.done;if(d){S.done=Object.assign({},S.done);S.done[d]=e.target.checked;grid();lista();push({done:{[d]:S.done[d]}})}});
+$('q').addEventListener('input',e=>{q=e.target.value;grid()});
+$('sortear').addEventListener('click',()=>{
+ let L=list().filter(p=>vote(p.id,1)!='nao'&&vote(p.id,2)!='nao'&&!S.done[p.id]);
+ const pk=$('pick');
+ if(!L.length){pk.innerHTML='<h3>Nada pra sortear</h3><p>Tirem algum filtro ou desfaçam um "Passo".</p>';pk.classList.add('on');return}
+ const p=L[Math.floor(Math.random()*L.length)];
+ pk.classList.remove('on');void pk.offsetWidth;
+ pk.innerHTML=`<div class="award" style="color:#fff">O destino escolheu:</div><h3>${esc(p.n)}</h3><p style="margin:.4em 0 0">${esc(p.c)}${p.d?' · '+esc(p.d):''}</p>`;pk.classList.add('on')});
+$('combo').addEventListener('click',()=>{
+ const ok=p=>vote(p.id,1)!='nao'&&vote(p.id,2)!='nao';
+ const A=all().filter(p=>p.k&&ok(p)),R=all().filter(p=>!p.k&&ok(p)&&!S.done[p.id]);const pk=$('pick2');
+ if(!A.length||!R.length){pk.innerHTML='<h3>Nada pra sortear</h3>';pk.classList.add('on');return}
+ const a=A[Math.floor(Math.random()*A.length)],r=R[Math.floor(Math.random()*R.length)];
+ pk.classList.remove('on');void pk.offsetWidth;
+ pk.innerHTML=`<div class="award" style="color:#fff">Programa sorteado:</div><h3>${esc(a.n)}</h3><p style="margin:.4em 0 0">e depois: <b>${esc(r.n)}</b> (${esc(r.c)})</p>`;pk.classList.add('on')});
+$('addf').addEventListener('submit',e=>{e.preventDefault();const n=$('an').value.trim();if(!n)return;const xid='x'+Date.now(),xe={n,c:$('ac').value.trim()};S.ex=Object.assign({},S.ex,{[xid]:xe});push({ex:{[xid]:xe}});$('an').value='';$('ac').value='';render()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('sum').value);$('copied').textContent='Copiado!'}catch(err){$('sum').select();$('copied').textContent='Selecionei o texto: é só copiar.'}});
+const tabs=['lugares','atv','roles','lista'];
+const show=t=>{tabs.forEach(x=>{$('t-'+x).setAttribute('aria-selected',x==t);$('p-'+x).hidden=x!=t});if(t=='lista')lista()};
+tabs.forEach(t=>$('t-'+t).addEventListener('click',()=>{show(t);history.replaceState(null,'','#'+t)}));
+const PX1={k:'#0a0a0a',c:'#1f3a68',b:'#f2b705',v:'#0b1222',h:'#0a0a0a',s:'#c9642f',e:'#0a0a0a',m:'#0a0a0a',w:'#f4f4f4',j:'#26262e',o:'#c9642f'};
+const PX2={k:'#0a0a0a',h:'#0a0a0a',p:'#f9cfc4',e:'#0a0a0a',m:'#0a0a0a',t:'#26262e',u:'#c98af9',q:'#c6d4f8',w:'#f4f4f4'};
+const HIM=["....kkkkkkkk....", "...kccccbbccck..", "..kvvvvvvvvvvk..", "..khhssssssshk..", "..khessssesssk..", "..khsssssssssk..", "..ksssmmmmsssk..", "...kssssssssk...", ".kkjjjjwwjjjjkk.", "ksjbjjjwwjjjjjsk", "...kjjjwwjjjk...", "...kjjjwwjjjk...", "...kjjjjjjjjk...", "...kjjjjjjjjk...", "...kjjjkkjjjk...", "...kjjk..kjjk...", "...kook..kook...", "..kkkkk..kkkkk.."];
+const HER=["....kkkkkkkk....", "...khhhhhhhhk...", "..khhhhhhhhhhk..", "..khhpppppphhk..", "..khppeppepphk..", "..khpppppppphk..", "..khpppmmppphk..", "..khhppppppphhk.", "..khhkttttkhhk..", "..khttttuttthk..", "..kpttttttttpk..", "...kttttttttk...", "...kqqqqqqqqk...", "...kqqqqqqqqk...", "...kqqqkkqqqk...", "...kqqk..kqqk...", "...kwwk..kwwk...", "..kkkkk..kkkkk.."];
+const pix=(R,PX)=>{let r='';R.forEach((row,y)=>[...row].forEach((ch,x)=>{if(PX[ch])r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${PX[ch]}"/>`}));return `<svg viewBox="0 0 16 18" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`};
+
+render();connect();const h=location.hash.slice(1);if(tabs.includes(h))show(h);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(tabs.includes(h))show(h)});
+}
+</script>
+</body>
+</html>
