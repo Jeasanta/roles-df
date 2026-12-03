@@ -120,8 +120,8 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:12px;
 </svg>
 <div class="in">
 <h1>Nossos rolês pelo DF</h1>
-<p>Os melhores restaurantes do DF, no estilo de vocês, e atividades pra combinar: tiro, boliche, stand-up, corrida e mais. Cada um vota, a página mostra onde os dois toparam, e ainda tem ideia de rolê pronta.</p>
-<div class="names"><span>Quem tá escolhendo:</span><input id="n1" placeholder="Seu nome" aria-label="Nome 1"><span>&amp;</span><input id="n2" placeholder="Bianca" aria-label="Nome 2"></div>
+<p>Os melhores restaurantes do DF no nosso estilo e coisas pra fazer juntos: tiro, boliche, stand-up, corrida e mais. Cada um vota, aqui aparece onde os dois toparam, e ainda tem ideia de rolê pronta pra gente.</p>
+<div class="names"><span>Quem tá escolhendo:</span><input id="n1" placeholder="Jean" aria-label="Nome 1"><span>&amp;</span><input id="n2" placeholder="Bianca" aria-label="Nome 2"></div>
 <div id="sync" class="sync" aria-live="polite" hidden></div>
 </div>
 </header>
@@ -140,7 +140,7 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:12px;
 <div class="bar"><input class="search" id="q" type="search" placeholder="Buscar por nome ou cozinha…" aria-label="Buscar"><button class="btn alt" id="sortear">Sortear um lugar</button></div>
 <div class="pick" id="pick" aria-live="polite"></div>
 <div class="grid" id="grid"></div>
-<p class="note">Prêmios conforme o Prêmio BRB Card de Gastronomia Encontro Gastrô 2026 (Correio Braziliense, agosto de 2026), salvo indicação. Os desenhos são ilustrações por tipo de cozinha. Fotos reais do lugar estão em "Mapa e fotos". Confiram horário e reserva antes de ir.</p>
+<p class="note">Prêmios conforme o Prêmio BRB Card de Gastronomia Encontro Gastrô 2026 (Correio Braziliense, agosto de 2026), salvo indicação. Os desenhos são ilustrações por tipo de cozinha. Fotos reais do lugar estão em "Mapa e fotos". Sempre confirmar horário e reserva antes de ir.</p>
 </section>
 
 <section id="p-atv" hidden>
@@ -148,7 +148,7 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:12px;
 <div class="bar"><button class="btn alt" id="combo">Sortear atividade + restaurante</button></div>
 <div class="pick" id="pick2" aria-live="polite"></div>
 <div class="grid" id="agrid"></div>
-<p class="note">Lago: usem colete e evitem remar com vento forte.</p>
+<p class="note">No lago: colete sempre e nada de remar com vento forte.</p>
 </section>
 <section id="p-roles" hidden>
 <div class="grid" id="plans"></div>
@@ -170,7 +170,7 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:12px;
 <h2 class="sec">Mandar no WhatsApp</h2>
 <textarea id="sum" rows="7" readonly aria-label="Resumo"></textarea>
 <div class="bar" style="margin-top:8px"><button class="btn main" id="copy">Copiar resumo</button><a class="btn alt" id="wa" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Abrir no WhatsApp</a><span id="copied" class="award" aria-live="polite"></span></div>
-<p class="note">Os votos ficam salvos no aparelho de quem votou. Pra juntar os dois: usem "Abrir no WhatsApp" e mandem a lista um pro outro, ou votem juntos no mesmo celular, trocando quem está votando.</p>
+<p class="note">Cada voto fica salvo no celular de quem votou. Pra juntar: manda a lista um pro outro em "Abrir no WhatsApp", ou vota junto no mesmo celular, trocando quem está votando.</p>
 </section>
 </main>
 <div class="lb" id="lb" role="dialog" aria-label="Foto"><img id="lbimg" alt=""><button id="lbx" aria-label="Fechar">×</button></div>
@@ -205,8 +205,8 @@ const P=[
 {id:'cheminee',st:1,n:'La Cheminée',c:'Francês',g:'Bistrô',a:'Chef Alex Gomide Xavier: <b>Chef Revelação 2026</b>',d:'Nova geração na cozinha de uma casa tradicional.'},
 {id:'domfran',e:'402 Sul e clube Asbac (beira do lago)',st:1,n:'Dom Francisco (Asbac)',c:'Variada',g:'Variada',a:'Clássico de Brasília desde 1988',d:'Casa tradicional, na 402 Sul e à beira do lago na Asbac.'},
 {id:'lafleur',st:1,n:'La Fleur Bistrô',c:'Francês · bistrô',g:'Bistrô',t:['int'],a:'Bistrô pequeno, luz baixa e poucas mesas (Correio, jan/2026)',d:'Intimista: bom pra conversar sem gritar.'},
-{id:'ticiana',e:'CLS 201, Bloco C, loja 11, Asa Sul',w:'https://www.ticianawerner.com.br/',st:1,n:'Ticiana Werner Restaurante & Wine Bar',c:'Autoral',g:'Variada',a:'<b>Prêmio Especial Sebrae</b> (micro e pequenas empresas) em 2025 e 2026',d:'Onde vocês já foram. Vale repetir?'},
-{id:'villa',ct:1,e:'CLS 115, Bloco A, loja 2, Asa Sul',w:'https://www.villatevere.com.br/',st:1,n:'Villa Tevere',c:'Italiano',g:'Italiano',a:'Italiano',d:'Onde vocês já foram. Vale repetir?'},
+{id:'ticiana',e:'CLS 201, Bloco C, loja 11, Asa Sul',w:'https://www.ticianawerner.com.br/',st:1,n:'Ticiana Werner Restaurante & Wine Bar',c:'Autoral',g:'Variada',a:'<b>Prêmio Especial Sebrae</b> (micro e pequenas empresas) em 2025 e 2026',d:'A gente já foi. Bora repetir?'},
+{id:'villa',ct:1,e:'CLS 115, Bloco A, loja 2, Asa Sul',w:'https://www.villatevere.com.br/',st:1,n:'Villa Tevere',c:'Italiano',g:'Italiano',a:'Italiano',d:'A gente já foi. Bora repetir?'},
 {id:'unv',e:'CLS 210, Bloco B, loja 30, Asa Sul',st:1,n:'UNV (antigo Universal)',c:'Autoral',g:'Contemporânea',a:'Ícone da 210 Sul há 30 anos, hoje comandado por Estefanía Morey',d:'Cozinha autoral generosa, ambiente cheio de personalidade.'},
 {id:'pecorino',ct:1,e:'CLS 210, Bloco C, loja 38, Asa Sul',st:1,n:'Pecorino Bar & Trattoria',c:'Italiano',g:'Italiano',a:'Trattoria na 210 Sul',d:'Massas e risotos; o ravióli de queijo de cabra é o campeão da casa.'},
 {id:'nino',e:'403 Sul, Asa Sul',st:1,n:'Nino',c:'Italiano',g:'Italiano',a:'Casa italiana de São Paulo e Rio, na 403 Sul',d:'Italiano refinado, do chef Rodolfo De Santis.'},
@@ -226,21 +226,21 @@ const PL=[
 {id:'acao',h:'Dia de treino no estande',s:['Sessão no estande de tiro.','Almoço caprichado depois: Bloco C ou UNV, na Asa Sul.'],x:'Bom pra: juntar o trabalho com o lazer.'},
 {id:'lago',h:'Manhã no lago',s:['Stand-up paddle ou caiaque no Pontão do Lago Sul.','Almoço com vista no Almeria ou no Oscar.'],x:'Bom pra: sábado de sol.'},
 {id:'treino',h:'Treino e recompensa',s:['Corrida no Parque da Cidade, com desafio no radar de 30 m.','Brunch no MommaBrunch ou massa na Trattoria da Rosario.'],x:'Bom pra: manter a disciplina.'},
-{id:'strike',h:'Strike e jantar',s:['Boliche no JK Shopping: quem perder escolhe o restaurante e paga.','Jantar em um dos premiados do estilo de vocês.'],x:'Bom pra: competição saudável.'},
+{id:'strike',h:'Strike e jantar',s:['Boliche no JK Shopping: quem perder escolhe o restaurante e paga.','Jantar num dos premiados do nosso estilo.'],x:'Bom pra: competição saudável.'},
 {id:'velocidade',h:'Pista e prato',s:['Bateria de kart no Kartódromo de Brasília.','Parrilla no Pobre Juan pra repor a energia.'],x:'Bom pra: adrenalina.'},
 {id:'cerrado',h:'Dia no cerrado',s:['Trilha e piscinas na Água Mineral, ou cachoeira do Poço Azul.','Na volta, comida brasileira no Xique Xique.'],x:'Bom pra: domingo inteiro.'},
 {id:'sunset',h:'Pôr do sol + jantar beira-lago',s:['Fim de tarde no Pontão do Lago Sul: caminhada na orla e, se der, passeio de barco saindo do píer.','Jantar no Almeria (Beira Lago) ou no Oscar, no Brasília Palace.'],x:'Bom pra: primeira saída mais caprichada.'},
-{id:'asasul',h:'Noite na Asa Sul: jantar + sobremesa',s:['Jantar no UNV, no Pecorino ou no Nino, tudo pertinho.','Fechem a noite no Gelato Borelli, a melhor gelateria do Encontro Gastrô 2026.'],x:'Bom pra: o estilo Villa Tevere e Ticiana Werner.'},
-{id:'massa',h:'Noite de massa',s:['Escolham entre Trattoria da Rosario (o campeão do ano), Piselli ou Nonno Cantinetta.','Guardem espaço pra sobremesa.'],x:'Bom pra: conversa longa, sem pressa.'},
-{id:'mundo',h:'Volta ao mundo sem sair do DF',s:['Uma cozinha diferente a cada saída: Taypá (Peru), New Koto (Japão), Marzuk (mundo árabe).','Criem um "passaporte" na aba Nossa lista e marquem cada país em Já fomos.'],x:'Bom pra: virar tradição.'},
+{id:'asasul',h:'Noite na Asa Sul: jantar + sobremesa',s:['Jantar no UNV, no Pecorino ou no Nino, tudo pertinho.','Fechar a noite no Gelato Borelli, a melhor gelateria do Encontro Gastrô 2026.'],x:'Bom pra: quem curtiu o Villa Tevere e o Ticiana Werner.'},
+{id:'massa',h:'Noite de massa',s:['Trattoria da Rosario (o campeão do ano), Piselli ou Nonno Cantinetta: a gente decide na hora.','Guardar espaço pra sobremesa.'],x:'Bom pra: conversa longa, sem pressa.'},
+{id:'mundo',h:'Volta ao mundo sem sair do DF',s:['Uma cozinha diferente a cada saída: Taypá (Peru), New Koto (Japão), Marzuk (mundo árabe).','Dá pra fazer um "passaporte": cada país que a gente provar vai pro Já fomos.'],x:'Bom pra: virar tradição.'},
 {id:'brunch',h:'Domingo preguiçoso',s:['Brunch no MommaBrunch, a novidade do ano no Encontro Gastrô 2026.','Sobremesa no Gelato Borelli, a melhor gelateria do prêmio.'],x:'Bom pra: algo leve e de dia.'},
 {id:'bistro',h:'Bistrô à francesa',s:['La Fleur Bistrô se a ideia é um lugar pequeno e tranquilo.','Marie Cuisine se a ideia é o bistrô mais premiado da cidade.'],x:'Bom pra: noite mais calma.'},
 {id:'cego',h:'Escolha às cegas',s:['Uma pessoa escolhe o restaurante e não conta qual é até chegar.','A outra escolhe a sobremesa (ou o lugar pra esticar depois).','Na próxima, invertem.'],x:'Bom pra: dar uma graça no programa.'},
 {id:'carne',h:'Time carne',s:['Pobre Juan (melhor parrilla 2026) ou Rubaiyat, com vista pro lago.'],x:'Bom pra: fome de verdade.'},
-{id:'casa',h:'Sabor de casa',s:['Almoço no Xique Xique, melhor cozinha brasileira de 2026.','Passem na Casa de Biscoitos Mineiros pra levar alguma coisa pra casa.'],x:'Bom pra: um sábado sem cerimônia.'}
+{id:'casa',h:'Sabor de casa',s:['Almoço no Xique Xique, melhor cozinha brasileira de 2026.','Passar na Casa de Biscoitos Mineiros pra levar alguma coisa pra casa.'],x:'Bom pra: um sábado sem cerimônia.'}
 ];
-const F=['No estilo de vocês','Cantinas','Tudo','Italiano','Bistrô','Contemporânea','Variada','Mundo','Japonês','Brasileiro','Carnes','Frutos do mar','Vista pro lago','Intimista'];
-const K='rolesDF1';let S={n1:'',n2:'Bianca',v:{},done:{ticiana:true},plans:{},extra:[],ex:{},who:1};
+const F=['Nosso estilo','Cantinas','Tudo','Italiano','Bistrô','Contemporânea','Variada','Mundo','Japonês','Brasileiro','Carnes','Frutos do mar','Vista pro lago','Intimista'];
+const K='rolesDF1';let S={n1:'Jean',n2:'Bianca',v:{},done:{ticiana:true},plans:{},extra:[],ex:{},who:1};
 try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 ['ticiana','villa'].forEach(id=>{if(S.done[id]===undefined)S.done[id]=true});
 (S.extra||[]).forEach(e=>{S.ex[e.id]={n:e.n,c:e.c}});S.extra=[];
@@ -256,10 +256,10 @@ function connect(){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const nm=i=>(i==1?S.n1:S.n2).trim()||(i==1?'Você':'Bianca');
-const all=()=>P.concat(Object.entries(S.ex||{}).filter(([k,e])=>e&&e.n).map(([k,e])=>({id:k,n:String(e.n),c:String(e.c||'A definir'),g:'',a:'Adicionado por vocês',d:'',x:1})));
+const nm=i=>(i==1?S.n1:S.n2).trim()||(i==1?'Jean':'Bianca');
+const all=()=>P.concat(Object.entries(S.ex||{}).filter(([k,e])=>e&&e.n).map(([k,e])=>({id:k,n:String(e.n),c:String(e.c||'A definir'),g:'',a:'A gente que colocou',d:'',x:1})));
 const vote=(id,i)=>(S.v[id]||{})[i];
-let filt='No estilo de vocês',q='';
+let filt='Nosso estilo',q='';
 function who(){$('who').innerHTML=$('who2').innerHTML='Votando agora: '+[1,2].map(i=>`<button class="chip" data-who="${i}" aria-pressed="${S.who==i}">${esc(nm(i))}</button>`).join('')}
 function chips(){$('chips').innerHTML=F.map(f=>`<button class="chip" data-f="${esc(f)}" aria-pressed="${f==filt}">${esc(f)}</button>`).join('')}
 function lbl(v){return v=='sim'?'bora':v=='talvez'?'talvez':v=='nao'?'passo':'—'}
@@ -285,7 +285,7 @@ const mapU=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURICompon
 const waU=p=>'https://wa.me/?text='+encodeURIComponent('Bora? '+p.n+(p.e?' · '+p.e:'')+(p.nl?'':'\n'+mapU(p)));
 const webU=p=>p.w||('https://www.google.com/search?q='+encodeURIComponent(p.n+' Brasília restaurante site'));
 function card(p){
- const t=(p.st?'<span class="tag st">No estilo de vocês</span>':'')+(p.t||[]).map(x=>x=='lago'?'<span class="tag lago">Vista pro lago</span>':'<span class="tag int">Intimista</span>').join('');
+ const t=(p.st?'<span class="tag st">Nosso estilo</span>':'')+(p.t||[]).map(x=>x=='lago'?'<span class="tag lago">Vista pro lago</span>':'<span class="tag int">Intimista</span>').join('');
  const a=vote(p.id,1),b=vote(p.id,2);
  const st=a=='sim'&&b=='sim'?'<b>Os dois toparam!</b>':`${esc(nm(1))}: ${lbl(a)} · ${esc(nm(2))}: ${lbl(b)}`;
  const me=vote(p.id,S.who);
@@ -299,11 +299,11 @@ function card(p){
 function list(){
  return all().filter(p=>{
   if(p.k)return false;
-  if(filt=='No estilo de vocês'&&!p.st)return false;
+  if(filt=='Nosso estilo'&&!p.st)return false;
   if(filt=='Cantinas'&&!p.ct)return false;
   if(filt=='Vista pro lago'&&!(p.t||[]).includes('lago'))return false;
   if(filt=='Intimista'&&!(p.t||[]).includes('int'))return false;
-  if(!['Tudo','No estilo de vocês','Cantinas','Vista pro lago','Intimista'].includes(filt)&&p.g!=filt)return false;
+  if(!['Tudo','Nosso estilo','Cantinas','Vista pro lago','Intimista'].includes(filt)&&p.g!=filt)return false;
   const s=q.toLowerCase();return !s||(p.n+' '+p.c).toLowerCase().includes(s)}).sort((a,b)=>(b.st||0)-(a.st||0))}
 function agrid(){$('agrid').innerHTML=all().filter(p=>p.k).sort((a,b)=>(S.done[a.id]?1:0)-(S.done[b.id]?1:0)).map(card).join('')}
 function grid(){agrid();const L=list();$('grid').innerHTML=L.length?L.map(card).join(''):'<div class="empty">Nada com esse filtro. Tenta outro.</div>'}
@@ -316,9 +316,9 @@ function lista(){
  $('match').innerHTML=mini(m,'Ainda nenhum. Os dois precisam dar "Bora" no mesmo lugar.');
  $('maybe').innerHTML=mini(mb,'Nada por aqui ainda.');
  const ch=PL.filter(p=>S.plans[p.id]);
- $('chosen').innerHTML=ch.length?'<div class="grid">'+ch.map(p=>`<article class="plan"><h3>${esc(p.h)}</h3><ol>${p.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></article>`).join('')+'</div>':'<div class="empty">Escolham ideias na aba Ideias de rolê.</div>';
+ $('chosen').innerHTML=ch.length?'<div class="grid">'+ch.map(p=>`<article class="plan"><h3>${esc(p.h)}</h3><ol>${p.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></article>`).join('')+'</div>':'<div class="empty">Escolher as ideias na aba Ideias de rolê.</div>';
  const bn=A.filter(p=>S.done[p.id]);
- $('been').innerHTML=mini(bn,'Marquem "Já fomos" depois de cada saída.');
+ $('been').innerHTML=mini(bn,'Marcar "Já fomos" depois de cada saída.');
  const ln=[`🍽️ Nossa lista de rolês (${nm(1)} & ${nm(2)})`,'','Os dois toparam:',...(m.length?m.map(p=>'• '+p.n+(p.e?' ('+p.e+')':'')+(p.nl?'':'\n  '+mapU(p))):['• (ainda nada)']),'','Talvez:',...(mb.length?mb.map(p=>'• '+p.n+(p.nl?'':'\n  '+mapU(p))):['• —']),'','Ideias escolhidas:',...(ch.length?ch.map(p=>'• '+p.h):['• —']),'','Já fomos:',...(bn.length?bn.map(p=>'• '+p.n):['• —'])];
  $('sum').value=ln.join('\n');$('wa').href='https://wa.me/?text='+encodeURIComponent($('sum').value);$('wa').textContent=S.who==2?'Mandar pro '+(S.n1.trim()||'WhatsApp dele'):'Abrir no WhatsApp'}
 let idb=null;const urls=[];
@@ -354,7 +354,7 @@ $('q').addEventListener('input',e=>{q=e.target.value;grid()});
 $('sortear').addEventListener('click',()=>{
  let L=list().filter(p=>vote(p.id,1)!='nao'&&vote(p.id,2)!='nao'&&!S.done[p.id]);
  const pk=$('pick');
- if(!L.length){pk.innerHTML='<h3>Nada pra sortear</h3><p>Tirem algum filtro ou desfaçam um "Passo".</p>';pk.classList.add('on');return}
+ if(!L.length){pk.innerHTML='<h3>Nada pra sortear</h3><p>Tirar algum filtro ou desfazer um "Passo".</p>';pk.classList.add('on');return}
  const p=L[Math.floor(Math.random()*L.length)];
  pk.classList.remove('on');void pk.offsetWidth;
  pk.innerHTML=`<div class="award" style="color:#fff">O destino escolheu:</div><h3>${esc(p.n)}</h3><p style="margin:.4em 0 0">${esc(p.c)}${p.d?' · '+esc(p.d):''}</p>`;pk.classList.add('on')});
